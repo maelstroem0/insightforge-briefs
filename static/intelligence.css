@@ -301,3 +301,86 @@ code { font-family: var(--mono); font-size: .86em; }
     .terminal-weekly__winners-losers, .terminal-weekly__setup li, .terminal-weekly__score-detail div { grid-template-columns: 1fr; gap: .25rem; }
     .terminal-weekly__score-detail { margin-left: 0; }
 }
+
+/* Terminal publication shell and edition layout. */
+:root {
+    --paper: #f6f0e4;
+    --paper-hi: #fcf8ef;
+    --ink: #201d17;
+    --muted: #625c50;
+    --line: #d8cbb6;
+    --news: #802e34;
+    --research: #195954;
+    --markets: #195954;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.portal-head { display: block; padding: 0; border-top: 3px solid var(--news); }
+.portal-head__bar, .portal-head .terminal-nav {
+    width: min(1160px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+.portal-head__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.5rem; min-height: 3.65rem; }
+.portal-mark { color: var(--ink); font-family: var(--serif); font-size: 1.48rem; letter-spacing: -.055em; text-transform: none; }
+.portal-head nav { align-items: center; font-family: var(--sans); font-size: .83rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.portal-head nav a { display: inline-flex; min-height: 2.75rem; align-items: center; white-space: nowrap; }
+.portal-head .terminal-nav { gap: 1.3rem; border-top: 1px solid var(--line); }
+.portal-head .terminal-nav a { min-height: 2.5rem; color: var(--research); }
+.portal-head .publication-nav__current, .portal-head a[aria-current="page"] { color: var(--news); text-decoration: underline; text-underline-offset: .4em; }
+.portal-foot a { color: var(--research); font-weight: 700; }
+.terminal-hero { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 2rem; padding-block: clamp(1.6rem, 4vw, 3.2rem) 1.5rem; border-bottom: 1px solid var(--ink); }
+.terminal-hero .eyebrow { color: var(--news); margin-bottom: .28rem; font-weight: 700; }
+.terminal-hero h1 { margin: 0 0 .4rem; font-size: clamp(3.2rem, 8vw, 6.6rem); line-height: .94; }
+.terminal-hero .hero__dek { max-width: 43ch; font-size: clamp(1.06rem, 2vw, 1.38rem); }
+.terminal-hero__date { display: grid; gap: .14rem; margin: 0; color: var(--muted); font: .83rem/1.4 var(--sans); }
+.terminal-hero__date span { color: var(--news); font: 700 .68rem var(--mono); text-transform: uppercase; letter-spacing: .055em; }
+.terminal-lead { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 1fr); gap: clamp(1.25rem, 4vw, 3rem); width: min(1160px, calc(100% - 2rem)); margin: 1.4rem auto 2.4rem; }
+.terminal-lead--single { grid-template-columns: 1fr; }
+.terminal-updates h2, .terminal-tape h2 { margin: 0 0 .35rem; font-size: clamp(1.78rem, 3vw, 2.6rem); }
+.terminal-baseline, .tape-dateline { color: var(--muted); font: .81rem/1.4 var(--sans); }
+.terminal-update { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.terminal-update h3 { margin: .25rem 0 .45rem; font-size: clamp(1.44rem, 3vw, 2.2rem); }
+.terminal-update h3 a { text-decoration-color: var(--line); }
+.terminal-update h3 a:hover { color: var(--research); text-decoration-color: currentColor; }
+.terminal-update .eyebrow { color: var(--news); margin: 0; }
+.terminal-update p:last-child, .terminal-update-empty { max-width: 65ch; margin-bottom: 0; }
+.terminal-tape { align-self: start; background: var(--paper-hi); padding: 1rem; border: 1px solid var(--line); border-top: 2px solid var(--research); }
+.terminal-tape h2, .market-snapshot h2 { color: var(--research); font-size: 1.6rem; }
+dl.market-tape__quotes, .market-snapshot dl.market-tape__quotes { margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: .6rem 1rem; }
+dl.market-tape__quotes .tape-quote { padding-top: .55rem; border-top: 1px solid var(--line); }
+.market-tape__quotes .tape-quote dt, .market-tape__quotes .tape-quote dd { margin: 0; font: .82rem/1.3 var(--sans); text-transform: none; }
+.market-tape__quotes .tape-quote dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .45rem; color: var(--muted); }
+.market-tape__quotes .tape-quote dd { margin-top: .16rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.tape-quote small { color: var(--muted); font-size: .72rem; letter-spacing: 0; }
+.tape-quote dd small { display: block; margin-top: .16rem; }
+.market-tape__quotes dd .tape-quote__change { display: inline; margin: 0 0 0 .3rem; color: var(--muted); font: 700 .75rem var(--sans); white-space: nowrap; }
+.market-tape__quotes dd .tape-quote__change--up { color: var(--research); }
+.market-tape__quotes dd .tape-quote__change--down { color: var(--news); }
+.migration, .cross-lens { padding-block: 1.25rem 2.4rem; }
+.migration__label { grid-template-columns: 1fr; gap: .35rem; padding-bottom: 1rem; border-bottom-color: var(--ink); }
+.migration__label h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.migration-card { padding: clamp(1rem, 3vw, 1.5rem); }
+.migration-card h3 { max-width: 34ch; }
+.continuing-theses { border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: 1.35rem; }
+.continuing-theses:has(#prospective-themes-heading) { width: min(1160px, calc(100% - 2rem)); margin: 0 auto 2rem; }
+.theme-due { color: var(--news); font-weight: 700; }
+.lens-grid { width: min(1160px, calc(100% - 2rem)); margin: 0 auto 2.5rem; }
+.lens { min-height: 0; padding: 1.4rem 1.2rem; }
+.lens h2 { margin-top: 0; font-size: clamp(1.8rem, 3vw, 2.75rem); }
+.product-head, .detail-head { padding-block: clamp(1.75rem, 5vw, 3.5rem) 1.2rem; }
+@media (max-width: 760px) {
+    .portal-head__bar { display: block; padding-top: .3rem; }
+    .portal-mark { display: inline-flex; align-items: center; min-height: 2rem; }
+    .portal-head nav { display: flex; justify-content: space-between; column-gap: .28rem; row-gap: 0; font-size: .8rem; }
+    .portal-head nav a { padding-inline: .1rem; }
+    .portal-head .terminal-nav { justify-content: flex-start; gap: .9rem; }
+    .terminal-lead { grid-template-columns: 1fr; }
+    .terminal-hero__date { display: flex; align-items: baseline; gap: .5rem; }
+}
+.terminal-category-sprite { position: absolute; }
+
+.terminal-update .terminal-update__meaning {
+    margin-block-start: .65rem;
+    border-left: 2px solid currentColor;
+    padding-inline-start: .8rem;
+}
+.terminal-update__meaning strong { color: #245d57; }

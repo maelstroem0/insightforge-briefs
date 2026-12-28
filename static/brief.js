@@ -62,24 +62,6 @@
         sections.forEach(function (s) { spy.observe(s); });
     }
 
-    /* ------------------------------------------------------ reveal-in */
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-        var revealTargets = doc.querySelectorAll('.story, .ov-panel, .part-divider');
-        var revealer = new IntersectionObserver(function (entries, obs) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-in');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        Array.prototype.forEach.call(revealTargets, function (el, i) {
-            el.classList.add('reveal');
-            el.style.transitionDelay = Math.min(i % 6, 5) * 45 + 'ms';
-            revealer.observe(el);
-        });
-    }
-
     /* --------------------------------------------------------- filter */
     var input = doc.getElementById('filter-input');
     var status = doc.getElementById('filter-status');
@@ -89,6 +71,7 @@
 
     function applyFilter() {
         var q = (input && input.value || '').trim().toLowerCase();
+        var filtering = q || activeDirs.length;
         var shown = 0;
         stories.forEach(function (story) {
             var matchesText = !q || story.textContent.toLowerCase().indexOf(q) > -1;
@@ -101,7 +84,7 @@
         // Hide sections (and their headers) that have no visible stories
         sections.forEach(function (sec) {
             var any = sec.querySelector('.story:not([hidden])');
-            sec.hidden = !any;
+            sec.hidden = Boolean(filtering) && !any;
         });
         Array.prototype.forEach.call(doc.querySelectorAll('.part-divider'), function (pd) {
             var next = pd.nextElementSibling, any = false;
@@ -109,11 +92,11 @@
                 if (next.classList.contains('section') && !next.hidden) { any = true; break; }
                 next = next.nextElementSibling;
             }
-            pd.hidden = !any;
+            pd.hidden = Boolean(filtering) && !any;
         });
-        if (empty) empty.hidden = shown !== 0;
+        if (empty) empty.hidden = !filtering || shown !== 0;
         if (status) {
-            status.textContent = (q || activeDirs.length)
+            status.textContent = filtering
                 ? shown + ' of ' + stories.length + ' stories'
                 : '';
         }
@@ -128,6 +111,18 @@
             chip.setAttribute('aria-pressed', i > -1 ? 'false' : 'true');
             applyFilter();
         });
+    });
+
+    // Lead and section links can target a full-edition story hidden by a filter.
+    doc.addEventListener('click', function (e) {
+        var link = e.target.closest('.lead-story__title a, [data-toc]');
+        if (!link || !input) return;
+        var target = doc.getElementById(link.getAttribute('href').slice(1));
+        if (!target || !target.closest('[hidden]')) return;
+        input.value = '';
+        activeDirs = [];
+        dirChips.forEach(function (chip) { chip.setAttribute('aria-pressed', 'false'); });
+        applyFilter();
     });
 
     /* ------------------------------------------------------- keyboard */
@@ -150,13 +145,13 @@
     doc.addEventListener('keydown', function (e) {
         var tag = (e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea') {
-            if (e.key === 'Escape') { e.target.value = ''; applyFilter(); e.target.blur(); }
+            if (e.key === 'Escape' && e.target === input) { input.value = ''; applyFilter(); input.blur(); }
             return;
         }
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.key === 'j') { e.preventDefault(); move(1); }
         else if (e.key === 'k') { e.preventDefault(); move(-1); }
-        else if (e.key === '/') { e.preventDefault(); if (input) input.focus(); }
+        else if (e.key === '/' && input) { e.preventDefault(); input.focus(); }
         // Re-enabled 2026-08-22: the terminal palette now ships. It was disabled
         // (not removed) because style.css defined tokens only under
         // [data-theme="paper"], so setting data-theme="terminal" left every

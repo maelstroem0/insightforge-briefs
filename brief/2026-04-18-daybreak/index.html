@@ -44,6 +44,7 @@
 
     
     <link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">
+    
 </head>
 <body>
     <div class="grain" aria-hidden="true"></div>
@@ -120,76 +121,83 @@
     <header class="masthead">
         <div class="masthead__bar">
             <a class="wordmark" href="../../index.html">
-                Apex<span>Quantix</span>
+                <span class="wordmark__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="wordmark__name">Apex<span>Quantix</span></span>
             </a>
-            <nav class="masthead__nav">
-                <a href="../../index.html">Latest</a>
+            <nav class="masthead__nav" aria-label="Main navigation">
+                <a href="../../index.html">Daybreak</a>
+                <a href="../../brief/2026-12-26-the-week/index.html">The Week</a>
+                <a class="masthead__terminal" href="https://terminal.apexquantix.com/">Terminal <span aria-hidden="true">↗</span></a>
                 <a href="../../archive/index.html">Archive</a>
                 <a href="../../podcast/index.html">Listen</a>
-                
-                <button id="theme-toggle" type="button" class="theme-toggle"
-                        aria-label="Switch between paper and terminal palettes"
-                        title="Switch palette (t)">
-                    <span aria-hidden="true">◐</span>
-                </button>
             </nav>
+            <button id="theme-toggle" type="button" class="theme-toggle"
+                    aria-label="Switch between paper and terminal palettes"
+                    title="Switch palette (t)">
+                <span aria-hidden="true">◐</span>
+            </button>
         </div>
         
-<div class="dateline">
-    <h1 class="dateline__title">Saturday, 18 April 2026</h1>
+<div class="dateline dateline--news">
+    <div class="dateline__edition">
+        <h1 class="dateline__title">Daybreak</h1>
+        <time datetime="2026-04-18">Saturday, 18 April 2026</time>
+    </div>
+    
     <div class="dateline__meta">
-        <span>07:20</span>
-        <span>23 min read</span>
-        <span>60 stories</span><span>0 sources</span>
+        <span>22 min read</span>
+        
+        <span>60 stories</span>
+        
         
     </div>
-    
-    
-    
-    <div class="skewline" role="img"
-         aria-label="Implication wording: 11 positive, 32 negative, 13 mixed, 4 neutral">
-        <span class="skewline__value">Implication wording &middot; 11 positive / 32 negative</span>
-        <details class="skewline__details">
-            <summary>classification</summary>
-            <span class="skewline__breakdown">
-                ▲ 11 positive &middot; ▼ 32 negative &middot;
-                ◆ 13 mixed &middot; ■ 4 neutral
-            </span>
-        </details>
-    </div>
-
     
     
 </div>
 
     </header>
 
-    <main>
+    <main id="main-content">
         
-<div class="reader">
+
+
+
+
+
+<div class="edition-tools">
+    
+    <div class="filter">
+        <label class="filter__label" for="filter-input">Find in this edition</label>
+        <input type="search" id="filter-input" class="filter__input"
+               placeholder="Filter stories…" autocomplete="off">
+        <div class="filter__dirs" role="group" aria-label="Implication wording">
+            
+            <button type="button" class="chip" data-filter-dir="bullish" aria-pressed="false">
+                <i aria-hidden="true">▲</i>Positive
+            </button>
+            
+            <button type="button" class="chip" data-filter-dir="bearish" aria-pressed="false">
+                <i aria-hidden="true">▼</i>Negative
+            </button>
+            
+            <button type="button" class="chip" data-filter-dir="mixed" aria-pressed="false">
+                <i aria-hidden="true">◆</i>Mixed
+            </button>
+            
+        </div>
+        <p class="filter__status" id="filter-status" role="status" aria-live="polite"></p>
+    </div>
+    
+
+    
+</div>
+
+
+<div class="reader reader--news" id="full-edition">
+    
     <aside class="rail" aria-label="Brief navigation">
         <div class="rail__inner">
-            <div class="filter">
-                <input type="search" id="filter-input" class="filter__input"
-                       placeholder="Filter stories…" autocomplete="off"
-                       aria-label="Filter stories by text">
-                <div class="filter__dirs" role="group" aria-label="Filter by direction">
-                    
-                    <button type="button" class="chip" data-filter-dir="bullish"
-                            aria-pressed="false"><i>▲</i>bullish</button>
-                    
-                    <button type="button" class="chip" data-filter-dir="bearish"
-                            aria-pressed="false"><i>▼</i>bearish</button>
-                    
-                    <button type="button" class="chip" data-filter-dir="mixed"
-                            aria-pressed="false"><i>◆</i>mixed</button>
-                    
-                </div>
-                <p class="filter__status" id="filter-status" role="status" aria-live="polite"></p>
-            </div>
-
-            
-            <nav class="toc">
+            <nav class="toc" aria-label="Sections">
                 <span class="toc__label">Sections</span>
                 <ol>
                     
@@ -342,11 +350,11 @@
                     
                 </ol>
             </nav>
-            
         </div>
     </aside>
+    
 
-    <article class="brief">
+    <article class="brief" aria-label="Full edition">
         <section class="overview" id="overview" aria-label="Editor's overview">
 <div class="ov-panel" data-panel="dominant-theme"><span class="ov-panel__label">Dominant Theme</span><p class="ov-panel__text">Geopolitical de-escalation in the Middle East drives immediate equity and oil price shifts, while AI innovation and regulatory pressures redefine investment landscapes.</p></div>
 <div class="ov-panel" data-panel="key-risks"><span class="ov-panel__label">Key Risks</span><p class="ov-panel__text">Fragile Middle East ceasefire (10-day) risks re-escalation, triggering 10-15% oil spike. US-China tech war intensifies AI talent costs (up to $14.7M). US political gridlock threatens FISA, infrastructure, and fiscal policy. Inflation remains a concern, with ECB rates potentially hiking above 2.5%.</p></div>
@@ -665,7 +673,8 @@
     </main>
 
     <footer class="footer">
-        <span>The ApexQuantix Briefings &mdash; daily macro intelligence</span>
+        <span>ApexQuantix</span>
+        
         <span class="footer__links">
             <a href="https://x.com/apexquantix" rel="me noopener">@apexquantix</a>
             &middot;

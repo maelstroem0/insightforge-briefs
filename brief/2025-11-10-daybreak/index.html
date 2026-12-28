@@ -44,6 +44,7 @@
 
     
     <link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">
+    
 </head>
 <body>
     <div class="grain" aria-hidden="true"></div>
@@ -120,28 +121,35 @@
     <header class="masthead">
         <div class="masthead__bar">
             <a class="wordmark" href="../../index.html">
-                Apex<span>Quantix</span>
+                <span class="wordmark__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="wordmark__name">Apex<span>Quantix</span></span>
             </a>
-            <nav class="masthead__nav">
-                <a href="../../index.html">Latest</a>
+            <nav class="masthead__nav" aria-label="Main navigation">
+                <a href="../../index.html">Daybreak</a>
+                <a href="../../brief/2026-12-26-the-week/index.html">The Week</a>
+                <a class="masthead__terminal" href="https://terminal.apexquantix.com/">Terminal <span aria-hidden="true">↗</span></a>
                 <a href="../../archive/index.html">Archive</a>
                 <a href="../../podcast/index.html">Listen</a>
-                
-                <button id="theme-toggle" type="button" class="theme-toggle"
-                        aria-label="Switch between paper and terminal palettes"
-                        title="Switch palette (t)">
-                    <span aria-hidden="true">◐</span>
-                </button>
             </nav>
+            <button id="theme-toggle" type="button" class="theme-toggle"
+                    aria-label="Switch between paper and terminal palettes"
+                    title="Switch palette (t)">
+                <span aria-hidden="true">◐</span>
+            </button>
         </div>
         
-<div class="dateline">
-    <h1 class="dateline__title">Monday, 10 November 2025</h1>
+<div class="dateline dateline--news">
+    <div class="dateline__edition">
+        <h1 class="dateline__title">Daybreak</h1>
+        <time datetime="2025-11-10">Monday, 10 November 2025</time>
+    </div>
+    
     <div class="dateline__meta">
+        <span>23 min read</span>
         
-        <span>24 min read</span>
         
-        <span> source articles reviewed</span>
+        
+        
     </div>
     
     
@@ -149,32 +157,19 @@
 
     </header>
 
-    <main>
+    <main id="main-content">
         
-<div class="reader">
+
+
+
+
+
+
+<div class="reader reader--news" id="full-edition">
+    
     <aside class="rail" aria-label="Brief navigation">
         <div class="rail__inner">
-            <div class="filter">
-                <input type="search" id="filter-input" class="filter__input"
-                       placeholder="Filter stories…" autocomplete="off"
-                       aria-label="Filter stories by text">
-                <div class="filter__dirs" role="group" aria-label="Filter by direction">
-                    
-                    <button type="button" class="chip" data-filter-dir="bullish"
-                            aria-pressed="false"><i>▲</i>bullish</button>
-                    
-                    <button type="button" class="chip" data-filter-dir="bearish"
-                            aria-pressed="false"><i>▼</i>bearish</button>
-                    
-                    <button type="button" class="chip" data-filter-dir="mixed"
-                            aria-pressed="false"><i>◆</i>mixed</button>
-                    
-                </div>
-                <p class="filter__status" id="filter-status" role="status" aria-live="polite"></p>
-            </div>
-
-            
-            <nav class="toc">
+            <nav class="toc" aria-label="Sections">
                 <span class="toc__label">Sections</span>
                 <ol>
                     
@@ -341,11 +336,11 @@
                     
                 </ol>
             </nav>
-            
         </div>
     </aside>
+    
 
-    <article class="brief">
+    <article class="brief" aria-label="Full edition">
         <h1>InsightForge Daily Brief</h1>
 <p><strong>Generated:</strong> 2025-11-10 06:11:30 EET
 <strong>Time Window:</strong> Last 24 hours</p>
@@ -414,15 +409,14 @@
     </main>
 
     <footer class="footer">
-        <span>The ApexQuantix Briefings &mdash; daily macro intelligence</span>
+        <span>ApexQuantix</span>
+        
         <span class="footer__links">
             <a href="https://x.com/apexquantix" rel="me noopener">@apexquantix</a>
             &middot;
             <a href="https://apexquantix.com/feed.xml">RSS</a>
         </span>
-        <span class="footer__keys">
-            <kbd>j</kbd><kbd>k</kbd> stories &middot; <kbd>/</kbd> filter
-        </span>
+        
     </footer>
 
     <script src="../../static/brief.js" defer></script>

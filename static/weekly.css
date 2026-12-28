@@ -1,0 +1,51 @@
+.week-reader {
+    max-width: 53rem;
+    padding: clamp(1.2rem, 3.5vw, 3rem) var(--gutter) 4rem;
+    overflow-wrap: anywhere;
+}
+.week-reader :is(section, article, .episode) { scroll-margin-top: 6rem; }
+.week-meta, .week-jump, .week-count, .week-related, .week-source {
+    font: 500 var(--step--1)/1.5 var(--f-mono);
+    color: var(--ink-2);
+}
+.week-meta, .week-jump, .week-related {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem;
+}
+.week-meta span {
+    letter-spacing: .15em; font-weight: bold; color: var(--bg);
+    background: var(--wk); padding: .16em .6em;
+}
+.week-reader .weekly-headline {
+    margin: .85rem 0; text-wrap: balance;
+    font-size: clamp(2.12rem, 5.6vw, 3.65rem); letter-spacing: -.035em;
+}
+.week-jump { gap: .05rem 1.1rem; border-block: 1px solid var(--rule-2); }
+.week-jump a { padding: .65rem 0; color: var(--wk); text-decoration: none; }
+.week-jump a:hover, .week-source { text-decoration: underline; text-underline-offset: .2em; }
+.week-reader .weekly-lede p { font-size: clamp(1.12rem, 2vw, 1.31rem); line-height: 1.55; }
+.week-reader .week-count { margin: 1rem 0; }
+.week-reader .thread-theme { display: flex; gap: .8rem; font-size: var(--step-2); text-wrap: balance; }
+.week-reader .thread-theme span { font: 500 var(--step--1)/2.4 var(--f-mono); color: var(--wk); }
+.week-reader .thread-verdict { font: 500 var(--step-1)/1.4 var(--f-body); margin: .3rem 0 1rem; }
+.week-reader .thread-timeline li { padding-block: .55rem; }
+.week-reader .thread-timeline li::before { top: 1em; }
+.week-reader .thread-next { padding-right: .65rem; }
+.week-source { color: var(--teal); display: inline-block; margin-left: .55em; }
+.week-related { margin-top: .8rem; gap: .35rem; }
+.week-reader .tape-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    border-color: var(--rule-2); background: var(--rule-2);
+}
+.week-reader .tape-up dd { color: var(--bull); }
+.week-reader .tape-down dd { color: var(--bear); }
+.week-reader dd small { display: block; margin-top: .4rem; font: .72rem/1.4 var(--f-mono); color: var(--ink-2); }
+.week-watch { list-style: none; margin: 0; padding: 0; }
+.week-watch li { line-height: 1.55; border-bottom: 1px solid var(--rule); padding: .9rem 0; }
+.week-watch strong { display: block; font: 600 var(--step-1)/1.3 var(--f-display); margin-bottom: .25rem; }
+@media(max-width: 35rem) {
+    .week-reader { padding-inline: 1.15rem; }
+    .week-jump { column-gap: .85rem; }
+    .week-reader .tape-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .week-reader :is(.thread-timeline li, .thread-next) { grid-template-columns: 2.2rem 1fr; gap: .4rem; padding-left: .7rem; }
+    .week-reader .episode__player { min-width: 0; max-width: 100%; }
+}
